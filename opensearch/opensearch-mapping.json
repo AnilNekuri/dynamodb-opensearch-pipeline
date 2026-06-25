@@ -1,0 +1,46 @@
+{
+  "mappings": {
+    "properties": {
+      "claimId": {
+        "type": "keyword"
+      },
+      "disputeId": {
+        "type": "keyword"
+      },
+      "status": {
+        "type": "keyword"
+      },
+      "claimType": {
+        "type": "keyword"
+      },
+      "memberName": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "providerName": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "serviceCodes": {
+        "type": "keyword"
+      },
+      "reasonCodes": {
+        "type": "keyword"
+      },
+      "createdDate": {
+        "type": "date"
+      },
+      "description": {
+        "type": "text"
+      }
+    }
+  }
+}

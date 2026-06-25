@@ -1,0 +1,42 @@
+# Terraform local state and downloaded providers
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfvars
+*.tfvars.json
+
+# Local AWS and environment files
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials
+config
+
+# Generated data and caches
+data/*.jsonl
+data/*.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local Codex/agent workspace metadata
+.agents/
+.codex/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

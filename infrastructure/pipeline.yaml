@@ -1,0 +1,28 @@
+version: "2"
+
+ddb-to-opensearch-pipeline:
+  source:
+    dynamodb:
+      acknowledgments: true
+      tables:
+        - table_arn: "${dynamodb_table_arn}"
+          stream:
+            start_position: "LATEST"
+          export:
+            s3_bucket: "${s3_bucket_name}"
+            s3_region: "${aws_region}"
+      aws:
+        sts_role_arn: "${pipeline_role_arn}"
+        region: "${aws_region}"
+
+  sink:
+    - opensearch:
+        hosts:
+          - "${os_endpoint}"
+        index: "${index_name}"
+        document_id: "$${/claimId}"
+        action: "index"
+        aws:
+          sts_role_arn: "${pipeline_role_arn}"
+          region: "${aws_region}"
+          serverless: true
